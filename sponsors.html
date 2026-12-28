@@ -4,8 +4,54 @@ title: Sponsors
 description: Support the Desert Swarm Racing Baja SAE team.
 ---
 <section class="head"><h1>Sponsors</h1><p>Parts, tools and travel all depend on people who back student engineers.</p></section>
-<section class="band yellow">
-{% if site.data.sponsors.size > 0 %}<h2>Thank you</h2><div class="logos">{% for s in site.data.sponsors %}<a href="{{ s.url }}" target="_blank" rel="noopener"><img src="{{ s.logo }}" alt="{{ s.name | escape }}" loading="lazy"></a>{% endfor %}</div>
-{% else %}<h2>Your logo could be here</h2><p>We are looking for partners for this season.</p>{% endif %}
+{% if site.data.sponsors.size > 0 %}<section class="band light">
+  <h2>Thank you to our supporters</h2>
+  <ul class="logos">{% for s in site.data.sponsors %}<li>{% if s.url %}<a href="{{ s.url | escape }}" target="_blank" rel="noopener">{% else %}<div>{% endif %}{% if s.logo %}<img src="{{ s.logo | escape }}" alt="" loading="lazy"><span>{{ s.name | escape }}</span>{% else %}<b>{{ s.name | escape }}</b>{% endif %}{% if s.url %}</a>{% else %}</div>{% endif %}</li>{% endfor %}</ul>
 </section>
-<section class="band split"><h2>Ways to help</h2><div class="prose"><p>Funding, materials, machining time, tools and advice all help the car reach the start line. Write to us and we will talk about what fits.</p>{% if site.data.site.email %}<a class="btn" href="mailto:{{ site.data.site.email }}?subject=Sponsoring%20Desert%20Swarm%20Racing">Email the team</a>{% endif %}</div></section>
+{% endif %}<section class="band yellow slim">
+  <h2>Your logo could be here</h2>
+  <p>Our members pay for much of the season themselves, with help from small donors. Every partner means more of that effort can go into the car.</p>
+</section>
+<section class="band">
+  <h2>Where your support goes</h2>
+  <ol class="flow">
+    <li><b>You support us</b>Funding, materials, machining, tools or advice.</li>
+    <li><b>Our club account</b>Associated Students, Inc. at Sacramento State manages the money.</li>
+    <li><b>The car and the team</b>Materials, parts, safety gear, entry fees and travel.</li>
+    <li><b>You hear from us</b>Updates and photos of what you helped build.</li>
+  </ol>
+  <p class="after">We are a not-for-profit student organization. Everything we raise goes back into the team. We race close to home to keep travel costs down.</p>
+</section>
+<section class="band light">
+  <div class="split"><h2>What happens at Baja SAE</h2><div class="prose"><p>It is a race, and it is also a test of how engineers think. Teams have to explain and defend the car as well as drive it.</p></div></div>
+  <dl class="facts">
+    <div><dt>Design</dt><dd>Show judges why the car is built the way it is.</dd></div>
+    <div><dt>Cost</dt><dd>Account for what the car costs and find ways to build it for less.</dd></div>
+    <div><dt>Business</dt><dd>Pitch a vehicle to a customer, with a plan to build and support it.</dd></div>
+    <div><dt>Driving</dt><dd>Pass inspection, then prove the car on rough ground.</dd></div>
+  </dl>
+  <h3 class="sub">Where we race in 2027</h3>
+  <ol class="dates">{% assign events = site.data.season | where: "going", true %}{% for e in events %}<li><b>{{ e.dates }}</b><span>Baja SAE {{ e.name }}</span>{{ e.place }}</li>{% endfor %}</ol>
+</section>
+<section class="band">
+  <div class="split"><h2>Our 2027 business challenge</h2><div class="prose"><p>For the business event, each team acts as a company answering a customer. This year the customer is an off-road camp that needs small vehicles for riders aged 7 to 12, plus five years of support.</p><p>Our idea is one adjustable buggy that fits every rider, with the instructor in control. We are studying it on the computer, not building it.</p></div></div>
+  <div class="concept">
+    <div class="pic"><img src="assets/img/sponsors/concept.svg" alt="Drawing of an off-road buggy with four numbered safety features">
+      <i style="left:56.700%;top:12.600%">1</i><i style="left:50%;top:50%">2</i><i style="left:37.200%;top:37%">3</i><i style="left:29%;top:64%">4</i></div>
+    <ol>
+      <li><b>Roll cage</b>Protects the rider if the vehicle tips.</li>
+      <li><b>Seat and controls that adjust</b>One vehicle fits children of different heights, with a four-point harness.</li>
+      <li><b>Side nets</b>Keep arms and hands inside.</li>
+      <li><b>Speed set by the instructor</b>Four settings from 5 to 20 mph, and a remote engine shutoff.</li>
+    </ol>
+  </div>
+  <h3 class="sub">The plan we would pitch</h3>
+  <ol class="flow">
+    <li><b>Prototype</b>Build one and check the fit for every rider size.</li>
+    <li><b>Test</b>Brakes, speed limits, shutoff, structure and trail wear.</li>
+    <li><b>Build the fleet</b>Weld, paint, assemble and inspect each vehicle.</li>
+    <li><b>Train and support</b>Teach the instructors, then service the fleet each season.</li>
+  </ol>
+  <p class="after">This is a student competition exercise and the idea may still change. The customer and contract are fictional, and the drawing is an illustration.</p>
+</section>
+<section class="band yellow split"><h2>Ways to help</h2><div class="prose"><p>You can give money, materials, machine time, tools or advice. To donate, email our Treasurer or President and they will help you with the next steps.</p>{% if site.data.site.email %}<a class="btn" href="mailto:{{ site.data.site.email }}?subject=Donation%20for%20the%20Treasurer%20or%20President">Email us about donating</a><p>{{ site.data.site.email }}</p>{% endif %}</div></section>

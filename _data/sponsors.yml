@@ -1,4 +1,7 @@
-# Example:
+# People and companies who have donated, in the order they should appear.
+# Only "name" is required. Without a logo, the name is shown in large text.
+# Put logo files in assets/img/sponsors/. Start each url with https://
+#
 # - name: Company name
 #   logo: assets/img/sponsors/company.png
 #   url: https://example.com

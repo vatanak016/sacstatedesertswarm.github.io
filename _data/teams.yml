@@ -1,30 +1,51 @@
-# Teams and their sub-teams. "id" links members to a team, so keep it unique.
+# Teams, in the order they appear. "id" links members to a team, so keep it unique.
+# "subteams" are the areas shown as tags on the Engineering page.
 - id: leadership
   name: Leadership
-  about: Sets the plan for the season, keeps the teams together and looks after the budget.
-  subteams: [President, Vice President, Treasurer, Team leads]
-- id: ergonomics
-  name: Ergonomics
-  about: Makes the car safe and comfortable for the driver, and gives it its shape.
-  image: assets/img/home/cockpit.svg
-  subteams: [Body panel, Brakes, Safety]
+  about: The President, Vice President and Treasurer set the plan, keep the teams together and look after the budget.
+  subteams: [President, Vice President, Treasurer, Event Coordinator]
+- id: structural
+  name: Structural
+  about: Designs and analyzes the frame that holds the car together and protects the driver.
+  image: assets/img/home/frame.svg
+  subteams: [Frame, Roll cage, CAD, Skid plate]
 - id: suspension
   name: Suspension
   about: Keeps the wheels on the ground and the car in control over rough terrain.
   image: assets/img/home/suspension.svg
-  subteams: []
-- id: electronics
-  name: Electronics
-  about: Handles the wiring, driver controls and the systems that connect them.
+  subteams: [A-arms, Hubs, Shocks, Steering geometry]
+- id: brakes
+  name: Brakes
+  about: Makes sure the car stops straight and every time, from the pedal to the rotors.
+  image: assets/img/teams/brakes.svg
+  subteams: [Calipers, Rotors, Brake lines, Pedal]
+- id: powertrain
+  name: Powertrain
+  about: Gets power from the engine to the wheels and tunes how the car pulls.
+  image: assets/img/teams/powertrain.svg
+  subteams: [Engine, CVT, Gearbox, Dynamometer]
+- id: ergonomics
+  name: Ergonomics
+  about: Looks after everything the driver touches, so the car is safe to use and easy to get out of.
+  image: assets/img/home/cockpit.svg
+  subteams: [Seat, Harness, Steering wheel, Safety]
+- id: bodywork
+  name: Bodywork
+  about: Shapes the panels that cover the car and gives it its look.
+  image: assets/img/teams/bodywork.svg
+  subteams: [Body panels, Carbon fiber, Livery, Paint]
+- id: electrical
+  name: Electrical
+  about: Powers and wires the car, including the switches that shut it off in an emergency.
+  image: assets/img/teams/electrical.svg
+  subteams: [Wiring harness, Battery, Kill switches, Lighting]
+- id: controls
+  name: Control Systems
+  about: Measures what the car does and turns the data into better designs.
   image: assets/img/home/electronics.svg
-  subteams: [Controls, Hub]
-- id: structural
-  name: Structural
-  about: Designs the frame that holds the whole car together and protects the driver.
-  image: assets/img/home/frame.svg
-  subteams: [CAD]
-- id: rnd
-  name: R&D
-  about: Plans events, shares our work and connects the team with the community.
-  image: assets/img/home/car.svg
-  subteams: [Event Planner, Social Media Chair]
+  subteams: [Sensors, Telemetry, Heads-up display, Data logging]
+- id: social
+  name: Social Media
+  about: Shares our work with the public and covers the team at competition.
+  image: assets/img/teams/social.svg
+  subteams: [Content, Competition coverage, Sponsor recognition]

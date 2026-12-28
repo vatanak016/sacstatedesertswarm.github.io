@@ -1,0 +1,4 @@
+# 2027 Baja SAE events. Only those with "going: true" show on the Sponsors page.
+- { name: Arizona, place: "Marana, Arizona", dates: "April 29 to May 2", going: true }
+- { name: Williamsport, place: "Montgomery, Pennsylvania", dates: "May 20 to 23" }
+- { name: Michigan, place: "Marshall, Michigan", dates: "October 7 to 10" }

@@ -22,15 +22,8 @@
   linkedin:
   sample: true
 - name: Member name
-  team: ergonomics
-  titles: [Lead, Body panel]
-  work: What this member has worked on and is proud of.
-  photo:
-  linkedin:
-  sample: true
-- name: Member name
-  team: ergonomics
-  titles: [Brakes, Safety]
+  team: structural
+  titles: [Lead]
   work: What this member has worked on and is proud of.
   photo:
   linkedin:
@@ -43,36 +36,50 @@
   linkedin:
   sample: true
 - name: Member name
-  team: electronics
-  titles: [Lead, Controls]
+  team: brakes
+  titles: [Lead]
   work: What this member has worked on and is proud of.
   photo:
   linkedin:
   sample: true
 - name: Member name
-  team: electronics
-  titles: [Hub]
+  team: powertrain
+  titles: [Lead]
   work: What this member has worked on and is proud of.
   photo:
   linkedin:
   sample: true
 - name: Member name
-  team: structural
-  titles: [Lead, CAD]
+  team: ergonomics
+  titles: [Lead]
   work: What this member has worked on and is proud of.
   photo:
   linkedin:
   sample: true
 - name: Member name
-  team: rnd
-  titles: [Event Planner]
+  team: bodywork
+  titles: [Lead]
   work: What this member has worked on and is proud of.
   photo:
   linkedin:
   sample: true
 - name: Member name
-  team: rnd
-  titles: [Social Media Chair]
+  team: electrical
+  titles: [Lead]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: controls
+  titles: [Lead]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: social
+  titles: [Lead]
   work: What this member has worked on and is proud of.
   photo:
   linkedin:
