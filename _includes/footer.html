@@ -1,0 +1,19 @@
+{% assign s = site.data.site %}<footer class="foot">
+  <div class="cols">
+    <div><a class="brand" href="index.html">{% include logo.html %}<span>Desert Swarm Racing</span></a>
+      <p>The Baja SAE team at California State University, Sacramento.</p></div>
+    <div><h2>Find us</h2>
+      <address>California State University, Sacramento{% for a in s.address %}<br>{{ a }}{% endfor %}</address>
+      <a href="{{ s.map | replace: '&', '&amp;' }}" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    <div><h2>School</h2>
+      <a href="{{ s.campus_group }}" target="_blank" rel="noopener">Our campus group</a>
+      <a href="{{ s.college }}" target="_blank" rel="noopener">Engineering and Computer Science</a>
+      <a href="{{ s.school }}" target="_blank" rel="noopener">Sacramento State</a></div>
+    <div><h2>Contact</h2>
+      {% if s.email %}<a href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}
+      {% if s.instagram %}<a href="{{ s.instagram }}">Instagram</a>{% endif %}
+      {% if s.linkedin %}<a href="{{ s.linkedin }}">LinkedIn</a>{% endif %}
+      {% if s.discord %}<a href="{{ s.discord }}">Discord</a>{% endif %}</div>
+  </div>
+  <p class="end"><span>© {{ site.time | date: "%Y" }} Desert Swarm Racing</span><a href="https://pages.github.com/" target="_blank" rel="noopener">Powered by GitHub Pages</a></p>
+</footer>

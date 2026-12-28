@@ -1,0 +1,26 @@
+---
+layout: default
+title: Members
+description: The students behind the Desert Swarm Racing car and what they work on.
+---
+<section class="head"><h1>Members</h1><p>The people behind the car, and what each of them worked on.</p>
+  <div class="filter" id="filter" hidden><button type="button" data-team="" aria-pressed="true">Everyone</button>{% for t in site.data.teams %}<button type="button" data-team="{{ t.id }}" aria-pressed="false">{{ t.name | escape }}</button>{% endfor %}</div>
+</section>
+<div class="band people">
+{% for t in site.data.teams %}{% assign list = site.data.members | where: "team", t.id %}<section class="group" id="{{ t.id }}">
+  <h2>{{ t.name | escape }}</h2>
+  {% if list.size == 0 %}<p>Members will be added soon.</p>{% endif %}
+  <div class="cards">
+  {% for m in list %}<article class="id">
+    <div class="strip"><span>Desert Swarm Racing</span><span>{{ t.name | escape }}</span></div>
+    <div class="body">
+      {% if m.photo %}<img src="{{ m.photo }}" alt="{{ m.name | escape }}" loading="lazy">{% else %}<svg viewBox="0 0 200 250" aria-hidden="true"><path fill="#2b7a56" d="M0 0H200V250H0Z"/><path fill="#06281c" d="M16 250Q22 162 100 162T184 250Z"/><circle cx="100" cy="104" r="46" fill="#f6f8ee"/></svg>{% endif %}
+      <div><h3>{{ m.name | escape }}</h3>
+        <ul class="tags">{% for x in m.titles %}<li>{{ x | escape }}</li>{% endfor %}</ul>
+        <p>{{ m.work | escape }}</p></div>
+    </div>
+    {% if m.linkedin or m.sample %}<div class="links">{% if m.linkedin %}<a href="{{ m.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}{% if m.sample %}<span>Sample card</span>{% endif %}</div>{% endif %}
+  </article>
+  {% endfor %}</div>
+</section>
+{% endfor %}</div>

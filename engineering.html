@@ -1,0 +1,17 @@
+---
+layout: default
+title: Engineering
+description: The five teams that design and build the Desert Swarm Racing car.
+---
+<section class="head"><h1>Engineering</h1><p>Five teams work on one car. Here is what each of them looks after.</p></section>
+{% for t in site.data.teams %}{% if t.id != 'leadership' %}<section class="team" id="{{ t.id }}">
+  <img src="{{ t.image }}" alt="" loading="lazy">
+  <div>
+    <h2>{{ t.name | escape }}</h2>
+    <p>{{ t.about }}</p>
+    {% if t.subteams.size > 0 %}<ul class="tags">{% for s in t.subteams %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+    <a class="more" href="members.html#{{ t.id }}">Meet the {{ t.name | escape }} team</a>
+  </div>
+</section>
+{% endif %}{% endfor %}
+<section class="band yellow split"><h2>Simulator</h2><div class="prose"><p>We are developing a tool to study suspension and speed before the car reaches the dirt.</p><a class="btn" href="simulator.html">Take a look</a></div></section>

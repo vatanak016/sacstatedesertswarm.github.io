@@ -1,0 +1,10 @@
+---
+layout: default
+title: News
+description: News highlights from Desert Swarm Racing.
+---
+<section class="head"><h1>News highlights</h1><p>Updates from the shop, test days and competitions.</p></section>
+<section class="band light">
+{% if site.data.news.size > 0 %}<div class="news">{% for n in site.data.news %}<article>{% if n.image %}<img src="{{ n.image }}" alt="" loading="lazy">{% endif %}<h2>{{ n.title | escape }}</h2><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%B %-d, %Y" }}</time><p>{{ n.text | escape }}</p></article>{% endfor %}</div>
+{% else %}<h2>No news yet</h2><p>Our first update is on the way. Until then, see the latest from the Baja SAE series.</p><p><a class="btn" href="https://www.bajasae.net/cdsweb/app/news.aspx" target="_blank" rel="noopener">Baja SAE news</a></p>{% endif %}
+</section>

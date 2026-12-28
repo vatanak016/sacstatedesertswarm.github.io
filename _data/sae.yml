@@ -1,0 +1,19 @@
+# Links in the SAE menu, top to bottom.
+- name: Competition requirements
+  note: 2027 rules, events and key dates
+  url: https://www.bajasae.net/cdsweb/app/NewsItem.aspx?NewsItemID=7e8589b8-6671-47d8-bb34-fe0b0e5d6e3a
+- name: Competitions
+  note: SAE student events
+  url: https://www.sae.org/events/student
+- name: Deadlines
+  note: What is due and when
+  url: https://www.bajasae.net/Deadlines.aspx?seriesCode=BAJA
+- name: Baja SAE news
+  note: Rule updates and notices
+  url: https://www.bajasae.net/cdsweb/app/news.aspx
+- name: About Baja SAE
+  note: What the series is
+  url: https://www.sae.org/events/student/about/baja
+- name: SAE International
+  note: Main website
+  url: https://www.sae.org/

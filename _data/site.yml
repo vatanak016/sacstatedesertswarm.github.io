@@ -1,0 +1,20 @@
+# Contact details shown in the footer and on the Sponsors page.
+email: desertswarmbaja@csus.edu
+address:
+  - 6000 J Street
+  - Sacramento, CA 95819
+map: https://www.google.com/maps/search/?api=1&query=California+State+University+Sacramento%2C+6000+J+Street%2C+Sacramento%2C+CA+95819
+campus_group: https://csus.campusgroups.com/brsae/home/
+school: https://www.csus.edu/
+college: https://www.csus.edu/college/engineering-computer-science/
+
+# Logo image, for example assets/img/logo.png. Leave empty to use the hexagon.
+logo:
+
+# Social links. Empty ones are hidden.
+instagram:
+linkedin:
+discord:
+
+# Simulator credit, for example ["First Last", "First Last"].
+simulator_credits: []

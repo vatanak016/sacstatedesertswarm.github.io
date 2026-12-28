@@ -1,0 +1,44 @@
+# Home page slides, in order. "image" can be a photo (jpg, png, webp).
+# "focus" is the part of the photo to keep in view on narrow screens.
+- title: Desert Swarm Racing
+  text: Sacramento State's Baja SAE team. We design, build and race an off-road car.
+  button: Meet the team
+  url: members.html
+  image: assets/img/home/car.svg
+  alt: Drawing of a yellow off-road race car on desert dunes
+  focus: 74% 50%
+- title: Our objective
+  text: Turn classroom engineering into a car that survives rocks, jumps and mud.
+  button: Read the objective
+  url: objective.html
+  image: assets/img/home/frame.svg
+  alt: Drawing of a steel frame being welded
+  focus: 60% 50%
+- title: Engineering
+  text: Five teams work on one car, from the first sketch to race day.
+  button: See the teams
+  url: engineering.html
+  image: assets/img/home/suspension.svg
+  alt: Drawing of a shock absorber and spring
+  focus: 55% 50%
+- title: Simulator
+  text: We are building a tool to test suspension and speed before the car hits dirt. Coming soon.
+  button: Take a look
+  url: simulator.html
+  image: assets/img/simulator/car.webp
+  alt: Screenshot of the simulator showing a 3D model of the car frame
+  focus: 50% 50%
+- title: Members
+  text: Meet the people behind the car and see what each of them worked on.
+  button: See everyone
+  url: members.html
+  image: assets/img/home/cockpit.svg
+  alt: Drawing of a driver seat and steering wheel
+  focus: 74% 50%
+- title: Sponsors
+  text: Parts, tools and travel all depend on people who back student engineers.
+  button: Sponsor us
+  url: sponsors.html
+  image: assets/img/home/electronics.svg
+  alt: Drawing of a dashboard display with wiring
+  focus: 50% 50%

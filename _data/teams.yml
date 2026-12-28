@@ -1,0 +1,30 @@
+# Teams and their sub-teams. "id" links members to a team, so keep it unique.
+- id: leadership
+  name: Leadership
+  about: Sets the plan for the season, keeps the teams together and looks after the budget.
+  subteams: [President, Vice President, Treasurer, Team leads]
+- id: ergonomics
+  name: Ergonomics
+  about: Makes the car safe and comfortable for the driver, and gives it its shape.
+  image: assets/img/home/cockpit.svg
+  subteams: [Body panel, Brakes, Safety]
+- id: suspension
+  name: Suspension
+  about: Keeps the wheels on the ground and the car in control over rough terrain.
+  image: assets/img/home/suspension.svg
+  subteams: []
+- id: electronics
+  name: Electronics
+  about: Handles the wiring, driver controls and the systems that connect them.
+  image: assets/img/home/electronics.svg
+  subteams: [Controls, Hub]
+- id: structural
+  name: Structural
+  about: Designs the frame that holds the whole car together and protects the driver.
+  image: assets/img/home/frame.svg
+  subteams: [CAD]
+- id: rnd
+  name: R&D
+  about: Plans events, shares our work and connects the team with the community.
+  image: assets/img/home/car.svg
+  subteams: [Event Planner, Social Media Chair]

@@ -1,0 +1,5 @@
+- { name: Objective, url: objective.html }
+- { name: Members, url: members.html }
+- { name: Engineering, url: engineering.html }
+- { name: News, url: news.html }
+- { name: Sponsors, url: sponsors.html }

@@ -1,0 +1,79 @@
+# One entry per person. "team" is an id from teams.yml.
+# photo and linkedin are optional. Remove "sample: true" on real entries.
+- name: Member name
+  team: leadership
+  titles: [President]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: leadership
+  titles: [Vice President]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: leadership
+  titles: [Treasurer]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: ergonomics
+  titles: [Lead, Body panel]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: ergonomics
+  titles: [Brakes, Safety]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: suspension
+  titles: [Lead]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: electronics
+  titles: [Lead, Controls]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: electronics
+  titles: [Hub]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: structural
+  titles: [Lead, CAD]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: rnd
+  titles: [Event Planner]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true
+- name: Member name
+  team: rnd
+  titles: [Social Media Chair]
+  work: What this member has worked on and is proud of.
+  photo:
+  linkedin:
+  sample: true

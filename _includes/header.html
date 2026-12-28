@@ -1,0 +1,12 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html">{% include logo.html %}<span>Desert Swarm</span></a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    {% for n in site.data.nav %}<a href="{{ n.url }}"{% if page.name == n.url %} aria-current="page"{% endif %}>{{ n.name }}</a>
+    {% endfor %}<details class="drop" id="sae">
+      <summary>SAE <svg width="12" height="8" aria-hidden="true"><path d="M1 1 6 6 11 1" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></summary>
+      <div>{% for l in site.data.sae %}<a href="{{ l.url }}" target="_blank" rel="noopener"><b>{{ l.name }}</b><small>{{ l.note }}</small></a>{% endfor %}</div>
+    </details>
+  </nav>
+</header>

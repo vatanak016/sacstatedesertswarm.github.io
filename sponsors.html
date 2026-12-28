@@ -1,0 +1,11 @@
+---
+layout: default
+title: Sponsors
+description: Support the Desert Swarm Racing Baja SAE team.
+---
+<section class="head"><h1>Sponsors</h1><p>Parts, tools and travel all depend on people who back student engineers.</p></section>
+<section class="band yellow">
+{% if site.data.sponsors.size > 0 %}<h2>Thank you</h2><div class="logos">{% for s in site.data.sponsors %}<a href="{{ s.url }}" target="_blank" rel="noopener"><img src="{{ s.logo }}" alt="{{ s.name | escape }}" loading="lazy"></a>{% endfor %}</div>
+{% else %}<h2>Your logo could be here</h2><p>We are looking for partners for this season.</p>{% endif %}
+</section>
+<section class="band split"><h2>Ways to help</h2><div class="prose"><p>Funding, materials, machining time, tools and advice all help the car reach the start line. Write to us and we will talk about what fits.</p>{% if site.data.site.email %}<a class="btn" href="mailto:{{ site.data.site.email }}?subject=Sponsoring%20Desert%20Swarm%20Racing">Email the team</a>{% endif %}</div></section>
