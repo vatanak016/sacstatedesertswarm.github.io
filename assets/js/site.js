@@ -45,14 +45,44 @@
     });
   }
 
-  // Member filter
+  // Members page: graduates move to Alumni, then teams can be filtered
   const filter = $('filter');
   if (filter) {
-    filter.hidden = false;
+    const d = new Date();
+    const month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const alumni = $('alumni');
+    const past = [...document.querySelectorAll('.id[data-graduates]')].filter(c => c.dataset.graduates.slice(0, 7) < month);
+    past.sort((a, b) => b.dataset.graduates.localeCompare(a.dataset.graduates));
+    for (const card of past) {
+      card.querySelector('.where').textContent = `Class of ${card.dataset.graduates.slice(0, 4)}`;
+      const team = document.createElement('li');
+      team.textContent = card.dataset.team;
+      card.querySelector('.tags').prepend(team);
+      alumni.querySelector('.cards').append(card);
+    }
+
     const buttons = [...filter.children], groups = [...document.querySelectorAll('.group')];
+    for (const g of groups) {
+      g.querySelector('.none').hidden = g.querySelector('.id') !== null;
+      const list = g.querySelector('details');
+      if (!list) continue;
+      const n = list.querySelectorAll('.id').length;
+      list.hidden = n === 0;
+      const label = list.querySelector('summary');
+      const say = () => { label.textContent = list.open ? 'Click to hide members' : `Click to see ${n} ${n === 1 ? 'member' : 'members'}`; };
+      say();
+      list.addEventListener('toggle', say);
+    }
+
+    filter.hidden = false;
     const pick = team => {
       buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.team === team));
-      groups.forEach(g => { g.hidden = team !== '' && g.id !== team; });
+      groups.forEach(g => {
+        g.hidden = team !== '' && g.id !== team;
+        g.classList.toggle('only', g.id === team);
+        const list = g.querySelector('details');
+        if (list) list.open = g.id === team;
+      });
     };
     filter.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.team); });
     const wanted = location.hash.slice(1);
