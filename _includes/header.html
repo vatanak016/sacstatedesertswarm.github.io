@@ -1,6 +1,6 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="index.html">{% include logo.html %}<span>Desert Swarm</span></a>
+  <a class="brand" href="index.html">{% include logo.html %}</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     {% for n in site.data.nav %}<a href="{{ n.url }}"{% if page.name == n.url %} aria-current="page"{% endif %}>{{ n.name }}</a>

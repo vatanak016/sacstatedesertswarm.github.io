@@ -49,3 +49,7 @@
   about: Shares our work with the public and covers the team at competition.
   image: assets/img/teams/social.svg
   subteams: [Content, Competition coverage, Sponsor recognition]
+- id: general
+  name: General members
+  about: Members who are not on a team yet, or who help more than one.
+  subteams: []

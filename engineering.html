@@ -4,7 +4,7 @@ title: Engineering
 description: The teams that design and build the Desert Swarm Racing car.
 ---
 <section class="head"><h1>Engineering</h1><p>Nine teams share the work of building, testing and showing one car.</p></section>
-{% for t in site.data.teams %}{% if t.id != 'leadership' %}<section class="team" id="{{ t.id }}">
+{% for t in site.data.teams %}{% if t.image %}<section class="team" id="{{ t.id }}">
   <img src="{{ t.image }}" alt="" loading="lazy">
   <div>
     <h2>{{ t.name | escape }}</h2>

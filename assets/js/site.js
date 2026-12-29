@@ -14,35 +14,66 @@
     else if (nav.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
 
-  // Home slides: scrolling picks the slide, the stylesheet plays the fades
+  // Home slides: the scroll position blends each picture over the last one
   const box = $('slides');
   if (box && root.classList.contains('deck')) {
-    const slides = [...box.querySelectorAll('.slide')];
-    const dots = [...$('dots').children];
-    const step = () => box.offsetHeight / slides.length;
-    let now = -1;
-    const show = () => {
-      const i = Math.max(0, Math.min(slides.length - 1, Math.round(scrollY / step())));
-      if (i === now) return;
-      now = i;
-      slides.forEach((s, k) => s.classList.toggle('on', k === i));
-      dots.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    const stage = $('stage'), slider = $('slider');
+    const slides = [...box.querySelectorAll('.slide')].map(el => ({
+      el, img: el.querySelector('img'), card: el.querySelector('.card'), title: el.querySelector('h1,h2').textContent
+    }));
+    const last = slides.length - 1;
+    const step = () => (box.offsetHeight - stage.offsetHeight) / last;
+    const wanted = () => Math.max(0, Math.min(last, scrollY / step()));
+    // 0 before a, 1 after b, with a soft start and end
+    const ramp = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+    const draw = x => {
+      slides.forEach((s, k) => {
+        const d = x - k; // -1 is one slide early, 0 is in place, 1 is one slide late
+        const picture = k === 0 ? 1 : ramp(d, -0.8, -0.25);
+        const covered = k < last && d >= 0.75;
+        const arrive = k === 0 ? 1 : ramp(d, -0.4, -0.08);
+        const leave = k === last ? 0 : ramp(d, 0.1, 0.42);
+        s.el.style.visibility = picture > 0 && !covered ? 'visible' : 'hidden';
+        s.img.style.opacity = picture;
+        s.card.style.opacity = arrive * (1 - leave);
+        s.card.style.transform = `translateY(${(1 - arrive) * 40 - leave * 40}px)`;
+        s.card.style.visibility = arrive * (1 - leave) > 0.01 ? 'inherit' : 'hidden';
+      });
+      if (!slider.matches(':active')) slider.value = x;
+      slider.setAttribute('aria-valuetext', slides[Math.round(x)].title);
     };
-    slides.forEach((s, k) => {
-      const mark = document.createElement('i');
-      mark.className = 'snap';
-      mark.style.top = `calc(${k} * 100% / ${slides.length})`;
-      box.append(mark);
+
+    // Glide towards the scroll position so mouse wheel steps look smooth
+    let at = wanted(), before = 0, moving = false;
+    const glide = now => {
+      const goal = wanted();
+      at += (goal - at) * (1 - Math.exp(-Math.min(now - before, 50) / 90));
+      before = now;
+      if (Math.abs(goal - at) < 0.0005) { at = goal; moving = false; }
+      draw(at);
+      if (moving) requestAnimationFrame(glide);
+    };
+    const go = () => {
+      if (moving) return;
+      moving = true;
+      before = performance.now();
+      requestAnimationFrame(glide);
+    };
+    draw(at);
+    addEventListener('scroll', go, { passive: true });
+    addEventListener('resize', go);
+    slider.addEventListener('input', () => scrollTo(0, slider.value * step()));
+    slider.addEventListener('keydown', e => {
+      const here = Math.round(wanted());
+      const to = { ArrowDown: here + 1, ArrowRight: here + 1, PageDown: here + 1, ArrowUp: here - 1, ArrowLeft: here - 1, PageUp: here - 1, Home: 0, End: last }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      scrollTo(0, Math.max(0, Math.min(last, to)) * step());
     });
-    root.style.scrollPaddingTop = $('slides').offsetTop + 'px';
-    dots.forEach((d, k) => d.addEventListener('click', () => scrollTo({ top: k * step() })));
+
     // Wait for the first photo, but never longer than three seconds
-    const first = slides[0].querySelector('img');
-    Promise.race([first.decode().catch(() => {}), new Promise(r => setTimeout(r, 3000))]).then(() => {
-      show();
-      addEventListener('scroll', show, { passive: true });
-      addEventListener('resize', show);
-    });
+    Promise.race([slides[0].img.decode().catch(() => {}), new Promise(r => setTimeout(r, 3000))]).then(() => stage.classList.add('ready'));
   }
 
   // Members page: graduates move to Alumni, then teams can be filtered

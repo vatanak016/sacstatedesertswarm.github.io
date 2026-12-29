@@ -3,7 +3,7 @@ layout: default
 deck: true
 ---
 <div class="slides" id="slides" style="--n:{{ site.data.slides | size }}">
-  <div class="stage">
+  <div class="stage" id="stage">
     {% for s in site.data.slides %}<section class="slide" id="slide-{{ forloop.index }}">
       <img src="{{ s.image }}" alt="{{ s.alt }}" style="object-position:{{ s.focus | default: '50% 50%' }}">
       <div class="card">
@@ -13,6 +13,6 @@ deck: true
       </div>
     </section>
     {% endfor %}
-    <nav class="dots" id="dots" aria-label="Slides">{% for s in site.data.slides %}<button type="button" aria-label="{{ s.title }}"></button>{% endfor %}</nav>
+    <div class="slider"><input type="range" id="slider" min="0" max="{{ site.data.slides | size | minus: 1 }}" step="any" value="0" autocomplete="off" aria-label="Move through the slides" aria-orientation="vertical"></div>
   </div>
 </div>

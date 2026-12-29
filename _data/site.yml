@@ -8,8 +8,8 @@ campus_group: https://csus.campusgroups.com/brsae/home/
 school: https://www.csus.edu/
 college: https://www.csus.edu/college/engineering-computer-science/
 
-# Logo image, for example assets/img/logo.png. Leave empty to use the hexagon.
-logo:
+# Logo image. Leave empty to show the hexagon and the team name instead.
+logo: assets/img/logo.webp
 
 # Social links. Empty ones are hidden.
 instagram:

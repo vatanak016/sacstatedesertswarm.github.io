@@ -7,7 +7,8 @@ description: The students behind the Desert Swarm Racing car and what they work 
   <div class="filter" id="filter" hidden><button type="button" data-team="" aria-pressed="true">Everyone</button>{% for t in site.data.teams %}<button type="button" data-team="{{ t.id }}" aria-pressed="false">{{ t.name | escape }}</button>{% endfor %}<button type="button" data-team="alumni" aria-pressed="false">Alumni</button></div>
 </section>
 <div class="band people">
-{% for t in site.data.teams %}{% assign list = site.data.members | where: "team", t.id %}<section class="group{% if t.id == 'leadership' %} wide{% endif %}" id="{{ t.id }}">
+{% assign people = site.data.members %}{% if site.data.members_local %}{% assign people = people | concat: site.data.members_local %}{% endif %}
+{% for t in site.data.teams %}{% assign list = people | where: "team", t.id %}<section class="group{% if t.id == 'leadership' or t.id == 'general' %} wide{% endif %}" id="{{ t.id }}">
   <h2>{{ t.name | escape }}</h2>
   <div class="cards">{% for m in list %}{% if t.id == 'leadership' or m.titles contains 'Lead' %}{% include member.html %}{% endif %}{% endfor %}</div>
   <p class="none" hidden>Members will be added soon.</p>

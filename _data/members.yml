@@ -1,32 +1,46 @@
 # One entry per person. "team" is an id from teams.yml.
 # Anyone with the title Lead is always shown. Other members open from the team's menu.
 # graduates is the year and month, for example 2027-05. The person moves to
-# Alumni by themselves the month after. photo and linkedin are optional.
+# Alumni by themselves the month after. degree, work, photo
+# and linkedin are optional.
+# When you know which team a general member is on, change "general" to that team's id.
 # Remove "sample: true" on real entries.
-- name: Member name
+
+#Leadership___________________________________________________
+- name: Dade Weaver
   team: leadership
   titles: [President]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  degree: Mechanical Engineering
+  work:
+  graduates: 2027-05
   photo:
   linkedin:
-  sample: true
-- name: Member name
+- name: Edgar Avalos
   team: leadership
   titles: [Vice President]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  degree:
+  work:
+  graduates: 2027-05
   photo:
   linkedin:
-  sample: true
-- name: Member name
+- name: Jayden Chan
   team: leadership
   titles: [Treasurer]
-  work: What this member has worked on and is proud of.
+  degree:
+  work:
   graduates: 
   photo:
   linkedin:
-  sample: true
+- name: Rustin Vogt
+  team: leadership
+  titles: [Faculty Advisor]
+  degree:
+  work:
+  graduates:
+  photo:
+  linkedin:
+
+#Structural___________________________________________________
 - name: Member name
   team: structural
   titles: [Lead]
@@ -51,6 +65,8 @@
   photo:
   linkedin:
   sample: true
+
+#Suspension___________________________________________________
 - name: Member name
   team: suspension
   titles: [Lead]
@@ -76,6 +92,16 @@
   linkedin:
   sample: true
 - name: Member name
+  team: suspension
+  titles: [Shocks]
+  work: What this member has worked on and is proud of.
+  graduates: 2026-05
+  photo:
+  linkedin:
+  sample: true
+
+#Brakes_______________________________________________________
+- name: Member name
   team: brakes
   titles: [Lead]
   work: What this member has worked on and is proud of.
@@ -99,6 +125,8 @@
   photo:
   linkedin:
   sample: true
+
+#Powertrain___________________________________________________
 - name: Member name
   team: powertrain
   titles: [Lead]
@@ -123,6 +151,8 @@
   photo:
   linkedin:
   sample: true
+
+#Ergonomics___________________________________________________
 - name: Member name
   team: ergonomics
   titles: [Lead]
@@ -147,6 +177,8 @@
   photo:
   linkedin:
   sample: true
+
+#Bodywork_____________________________________________________
 - name: Member name
   team: bodywork
   titles: [Lead]
@@ -171,6 +203,8 @@
   photo:
   linkedin:
   sample: true
+
+#Electrical___________________________________________________
 - name: Member name
   team: electrical
   titles: [Lead]
@@ -195,6 +229,8 @@
   photo:
   linkedin:
   sample: true
+
+#Control Systems______________________________________________
 - name: Member name
   team: controls
   titles: [Lead]
@@ -219,6 +255,8 @@
   photo:
   linkedin:
   sample: true
+
+#Social Media_________________________________________________
 - name: Member name
   team: social
   titles: [Lead]
@@ -240,14 +278,6 @@
   titles: [Competition coverage]
   work: What this member has worked on and is proud of.
   graduates: 
-  photo:
-  linkedin:
-  sample: true
-- name: Member name
-  team: suspension
-  titles: [Shocks]
-  work: What this member has worked on and is proud of.
-  graduates: 2026-05
   photo:
   linkedin:
   sample: true
