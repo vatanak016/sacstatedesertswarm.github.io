@@ -4,13 +4,20 @@ deck: true
 ---
 <div class="slides" id="slides" style="--n:{{ site.data.slides | size }}">
   <div class="stage" id="stage">
-    {% for s in site.data.slides %}<section class="slide" id="slide-{{ forloop.index }}">
+    {% for s in site.data.slides %}<section class="slide{% if s.calendar %} dated{% endif %}" id="slide-{{ forloop.index }}">
       <img src="{{ s.image }}" alt="{{ s.alt }}" style="object-position:{{ s.focus | default: '50% 50%' }}">
       <div class="card">
         {% if forloop.first %}<h1>{{ s.title }}</h1>{% else %}<h2>{{ s.title }}</h2>{% endif %}
         <p>{{ s.text }}</p>
         <a class="btn" href="{{ s.url }}">{{ s.button }}</a>
       </div>
+      {% if s.calendar %}<div class="tree">
+        <h3>{{ site.data.calendar.title }}</h3>
+        <ol id="tree">
+          {% for d in site.data.calendar.dates %}{% assign g = site.data.calendar.guides[d.guide] %}<li data-date="{{ d.date | date: '%Y-%m-%d' }}"><a href="{{ g.url }}" target="_blank" rel="noopener"><b>{{ d.date | date: '%b %-d' }}</b> <span><strong>{{ d.name }}</strong> <u>Open the {{ g.name }} (PDF)</u>, page {{ d.page }}</span></a></li>
+          {% endfor %}
+        </ol>
+      </div>{% endif %}
     </section>
     {% endfor %}
     <div class="slider"><input type="range" id="slider" min="0" max="{{ site.data.slides | size | minus: 1 }}" step="any" value="0" autocomplete="off" aria-label="Move through the slides" aria-orientation="vertical"></div>

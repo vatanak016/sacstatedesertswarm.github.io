@@ -1,0 +1,19 @@
+# Competition dates shown as a tree on the home page, in order.
+# Write dates as year-month-day. Past dates fade by themselves.
+# "guide" is one of the PDFs listed under "guides", and "page" is where to look in it.
+title: Road to Arizona 2027
+guides:
+  rules:
+    name: 2027 Baja SAE rules
+    url: https://www.bajasae.net/cdsweb/gen/DownloadDocument.aspx?DocumentID=7a005d0c-056d-4ab3-8918-94874ad8d719
+  business:
+    name: 2027 business presentation guide
+    url: https://www.bajasae.net/cdsweb/gen/DownloadDocument.aspx?DocumentID=5937cbd1-dc8e-4202-bdf5-0b47ccd031c4
+dates:
+  - { date: 2027-02-12, name: Roll Cage Documentation Package, guide: rules, page: 52 }
+  - { date: 2027-02-19, name: Written Cost Reduction Report, guide: rules, page: 102 }
+  - { date: 2027-03-05, name: Business Presentation Presenter Form, guide: business, page: 7 }
+  - { date: 2027-03-12, name: Online Cost BOM Report, guide: rules, page: 102 }
+  - { date: 2027-03-19, name: Virtual Business Presentation, guide: business, page: 7 }
+  - { date: 2027-04-05, name: Design Review Briefing, guide: rules, page: 100 }
+  - { date: 2027-04-29, name: Competition begins, guide: rules, page: 107 }

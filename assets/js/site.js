@@ -14,12 +14,34 @@
     else if (nav.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
 
+  // Competition calendar: fade past dates and mark the next one
+  const tree = $('tree');
+  if (tree) {
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const dates = [...tree.children];
+    dates.forEach(li => li.classList.toggle('past', li.dataset.date < today));
+    dates.find(li => li.dataset.date >= today)?.classList.add('next');
+
+    // On a touch screen the first tap shows the pop-up and the second opens the PDF
+    let shown = null, touch = false;
+    tree.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; });
+    tree.addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a || !touch || shown === a) return;
+      e.preventDefault();
+      a.focus();
+      shown = a;
+    });
+    tree.addEventListener('focusout', () => { shown = null; });
+  }
+
   // Home slides: the scroll position blends each picture over the last one
   const box = $('slides');
   if (box && root.classList.contains('deck')) {
     const stage = $('stage'), slider = $('slider');
     const slides = [...box.querySelectorAll('.slide')].map(el => ({
-      el, img: el.querySelector('img'), card: el.querySelector('.card'), title: el.querySelector('h1,h2').textContent
+      el, img: el.querySelector('img'), boxes: el.querySelectorAll('.card,.tree'), title: el.querySelector('h1,h2').textContent
     }));
     const last = slides.length - 1;
     const step = () => (box.offsetHeight - stage.offsetHeight) / last;
@@ -36,9 +58,11 @@
         const leave = k === last ? 0 : ramp(d, 0.1, 0.42);
         s.el.style.visibility = picture > 0 && !covered ? 'visible' : 'hidden';
         s.img.style.opacity = picture;
-        s.card.style.opacity = arrive * (1 - leave);
-        s.card.style.transform = `translateY(${(1 - arrive) * 40 - leave * 40}px)`;
-        s.card.style.visibility = arrive * (1 - leave) > 0.01 ? 'inherit' : 'hidden';
+        for (const { style } of s.boxes) {
+          style.opacity = arrive * (1 - leave);
+          style.transform = `translateY(${(1 - arrive) * 40 - leave * 40}px)`;
+          style.visibility = arrive * (1 - leave) > 0.01 ? 'inherit' : 'hidden';
+        }
       });
       if (!slider.matches(':active')) slider.value = x;
       slider.setAttribute('aria-valuetext', slides[Math.round(x)].title);

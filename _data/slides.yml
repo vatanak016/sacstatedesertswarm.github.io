@@ -11,6 +11,7 @@
   text: Turn classroom engineering into a car that survives rocks, jumps and mud.
   button: Read the objective
   url: objective.html
+  calendar: true
   image: assets/img/home/pit.webp
   alt: Team members working on the car at competition
   focus: 78% 50%
