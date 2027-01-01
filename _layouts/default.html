@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1a3b1e">
 <link rel="icon" href="assets/img/icon.svg">
 <link rel="preload" href="assets/fonts/saira-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
 {% if page.deck %}<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('deck')</script>{% endif %}
 </head>
 <body>
@@ -17,6 +17,6 @@
 {{ content }}
 </main>
 {% include footer.html %}
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
 </body>
 </html>
