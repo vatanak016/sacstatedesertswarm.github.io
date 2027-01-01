@@ -1,5 +1,5 @@
 # Tabs at the top, left to right. Each one opens a menu of links.
-# "teams: all" lists every team from teams.yml, "teams: engineering" lists the ones with a picture.
+# "teams: engineering" lists the teams with a picture. "years: true" lists the years from site.yml.
 - name: Objective
   url: objective.html
   links:
@@ -9,11 +9,9 @@
     - { name: Join us, note: Open to any Sac State student, url: "objective.html#join" }
 - name: Members
   url: members.html
-  teams: all
+  years: true
   links:
-    - { name: Everyone, url: "members.html#everyone" }
-  after:
-    - { name: Alumni, url: "members.html#alumni" }
+    - { name: Everyone, note: The whole team and alumni, url: "members.html#everyone" }
 - name: Engineering
   url: engineering.html
   teams: engineering

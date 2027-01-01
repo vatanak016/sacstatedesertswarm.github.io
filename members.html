@@ -4,7 +4,7 @@ title: Members
 description: The students behind the Desert Swarm Racing car and what they work on.
 ---
 <section class="head"><h1>Members</h1><p>The people behind the car, and what each of them worked on.</p>
-  <div class="filter" id="filter" hidden><button type="button" data-team="" aria-pressed="true">Everyone</button>{% for t in site.data.teams %}<button type="button" data-team="{{ t.id }}" aria-pressed="false">{{ t.name | escape }}</button>{% endfor %}<button type="button" data-team="alumni" aria-pressed="false">Alumni</button></div>
+  <div class="filter" id="filter" hidden><button type="button" data-view="" aria-pressed="true">Everyone</button>{% for y in site.data.site.years %}<button type="button" data-view="{{ y }}" aria-pressed="false">{{ y }}</button>{% endfor %}</div>
 </section>
 <div class="band people">
 {% assign people = site.data.members %}{% if site.data.members_local %}{% assign people = people | concat: site.data.members_local %}{% endif %}

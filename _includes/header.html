@@ -6,7 +6,8 @@
     {% for n in site.data.nav %}<details class="drop" name="tabs">
       <summary{% if page.name == n.url %} aria-current="page"{% endif %}>{{ n.name }} <svg width="12" height="8" aria-hidden="true"><path d="M1 1 6 6 11 1" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></summary>
       <div{% if n.teams %} class="two"{% endif %}>{% for l in n.links %}<a href="{{ l.url }}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}><b>{{ l.name }}</b>{% if l.note %}<small>{{ l.note }}</small>{% endif %}</a>{% endfor %}
-        {% if n.teams %}{% for t in site.data.teams %}{% if n.teams == 'all' or t.image %}<a href="{{ n.url }}#{{ t.id }}"><b>{{ t.name }}</b></a>{% endif %}{% endfor %}{% endif %}
+        {% if n.teams %}{% for t in site.data.teams %}{% if t.image %}<a href="{{ n.url }}#{{ t.id }}"><b>{{ t.name }}</b></a>{% endif %}{% endfor %}{% endif %}
+        {% if n.years %}{% for y in site.data.site.years %}<a href="{{ n.url }}#{{ y }}"><b>{{ y }}</b><small>{% if forloop.first %}This season's team{% else %}Class of {{ y }} alumni{% endif %}</small></a>{% endfor %}{% endif %}
         {% for l in n.after %}<a href="{{ l.url }}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}><b>{{ l.name }}</b>{% if l.note %}<small>{{ l.note }}</small>{% endif %}</a>{% endfor %}</div>
     </details>
     {% endfor %}<details class="drop" name="tabs">

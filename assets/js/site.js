@@ -117,7 +117,7 @@
   // Load the moving clip after everything else so the page opens fast
   addEventListener('load', () => document.querySelectorAll('source[data-srcset]').forEach(s => { s.srcset = s.dataset.srcset; }));
 
-  // Members page: graduates move to Alumni, then teams can be filtered
+  // Members page: graduates move to Alumni, then the list can be filtered by year
   const filter = $('filter');
   if (filter) {
     const d = new Date();
@@ -147,21 +147,25 @@
     }
 
     filter.hidden = false;
-    const pick = team => {
-      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.team === team));
+    // A view is empty for everyone, a year or a team. The first year is the current team.
+    const pick = view => {
+      const current = view === buttons[1].dataset.view;
+      const past = !current && /^\d{4}$/.test(view);
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
       groups.forEach(g => {
-        g.hidden = team !== '' && g.id !== team;
-        g.classList.toggle('only', g.id === team);
+        g.hidden = view !== '' && g.id !== view && !(current && g !== alumni) && !(past && g === alumni);
+        g.classList.toggle('only', g.id === view);
         const list = g.querySelector('details');
-        if (list) list.open = g.id === team;
+        if (list) list.open = g.id === view;
       });
+      alumni.querySelectorAll('.id').forEach(c => { c.hidden = past && c.dataset.graduates.slice(0, 4) !== view; });
     };
-    filter.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.team); });
+    filter.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.view); });
     // Links such as members.html#brakes open that team
     const follow = () => {
       const wanted = location.hash.slice(1);
       if (wanted === 'everyone') pick('');
-      else if (groups.some(g => g.id === wanted)) pick(wanted);
+      else if (groups.some(g => g.id === wanted) || buttons.some(b => wanted && b.dataset.view === wanted)) pick(wanted);
       else return;
       scrollTo(0, 0);
     };

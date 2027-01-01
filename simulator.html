@@ -8,13 +8,13 @@ description: A suspension and speed simulator in development at Desert Swarm Rac
   <video controls muted loop playsinline preload="metadata" poster="assets/img/simulator/demo.webp" width="2138" height="1400" aria-label="Screen recording of the simulator: a 3D model of the car speeds up while a graph shows the engine torque"><source src="assets/img/simulator/demo.mp4" type="video/mp4"></video>
   <div class="about">
     <h2>What it simulates</h2>
-    <p>The program works out how our car should move and shows it on a 3D model. We also simulated the terrain on how rough it gets. Let's say it's going too fast on a hill the car might roll over, or slip during a muddy section.</p>
+    <p>The program works out how our car should move and shows it on a 3D model. It also simulates rough terrain. For example, the car might roll over if it takes a hill too fast, or slip in a muddy section.</p>
     <dl>
-      <dt>Speed</dt><dd>How quickly the car picks up speed from the engine's torque.</dd>
-      <dt>Suspension</dt><dd>How far each wheel moves up and down, and how its angle changes as it does. It also are support by shocks asorber for more stable ride.</dd>
-      <dt>Balance</dt><dd>How much the body leans, tips and turns with terrain.</dd>
-      <dt>Loads</dt><dd>The forces on the suspension parts during a test. Depending how heavy the load on the vehicle is able to pull.</dd>
-      <dt>Motion</dt><dd>The roll, pitch and yaw of the car determines its accelerations, and helps track movement.</dd>
+      <dt>Speed</dt><dd>How quickly the car picks up speed from the engine's torque, and how far it travels.</dd>
+      <dt>Suspension</dt><dd>How far each wheel moves up and down, and how its angle changes as it does. Shock absorbers help keep the ride stable.</dd>
+      <dt>Balance</dt><dd>How much the body leans and tips as the terrain changes.</dd>
+      <dt>Loads</dt><dd>The forces on the suspension parts during a test, and how hard the car can pull a heavy sled.</dd>
+      <dt>Motion</dt><dd>How quickly the car speeds up, slows down and turns.</dd>
     </dl>
     <p>In this recording the car starts from a stop. The yellow line is engine torque, which drops as the car nears its top speed. The results are estimates to check against the real car.</p>
     {% assign c = site.data.site.simulator_credits %}<p class="by">{% if c.size > 0 %}Created by {{ c | join: " and " }}.{% else %}Created by Desert Swarm Racing members.{% endif %}</p>

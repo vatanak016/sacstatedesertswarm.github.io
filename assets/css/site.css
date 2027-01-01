@@ -85,7 +85,7 @@ main:focus{outline:0}:focus-visible{outline:3px solid var(--yellow);outline-offs
 .filter{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}.filter[hidden]{display:none}.filter button{font:700 17px Barlow,sans-serif;color:inherit;background:none;border:2px solid var(--leaf);border-radius:30px;padding:9px 20px;cursor:pointer}
 .filter button:hover{border-color:var(--yellow)}.filter [aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:48px 24px;align-items:start}.group{scroll-margin-top:calc(var(--bar) + 20px)}.group h2{font-size:38px;margin-bottom:14px}
-.group.wide,.group.only{grid-column:1/-1}.group[hidden],.none[hidden],.more-people[hidden]{display:none}
+.group.wide,.group.only{grid-column:1/-1}.group[hidden],.id[hidden],.none[hidden],.more-people[hidden]{display:none}
 .more-people summary{list-style:none;cursor:pointer;margin-top:12px;padding:12px 18px;border:2px solid var(--leaf);border-radius:10px;font-weight:700;display:flex;justify-content:space-between;align-items:center}.more-people summary::-webkit-details-marker{display:none}
 .more-people summary:hover{border-color:var(--yellow)}.more-people summary::after{content:"";width:9px;height:9px;border:solid var(--yellow);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}.more-people[open] summary::after{transform:translateY(2px) rotate(-135deg)}
 .more-people .cards{margin-top:14px}
