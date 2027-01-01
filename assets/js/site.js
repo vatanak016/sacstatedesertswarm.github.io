@@ -101,7 +101,7 @@
       scrollTo(0, Math.max(0, Math.min(last, to)) * step());
     });
 
-    // index.html#calendar goes to the slide with the calendar
+    // #calendar goes to the slide with the calendar
     const calendar = () => {
       const k = slides.findIndex(s => s.el.classList.contains('dated'));
       if (location.hash === '#calendar' && k > 0) scrollTo(0, k * step());

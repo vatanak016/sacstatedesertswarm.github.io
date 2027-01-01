@@ -5,7 +5,7 @@
   links:
     - { name: Our objective, note: What we set out to do, url: objective.html }
     - { name: How a car comes together, note: From design to race day, url: "objective.html#process" }
-    - { name: Road to Arizona 2027, note: Our competition calendar, url: "index.html#calendar" }
+    - { name: Road to Arizona 2027, note: Our competition calendar, url: "./#calendar" }
     - { name: Join us, note: Open to any Sac State student, url: "objective.html#join" }
 - name: Members
   url: members.html
