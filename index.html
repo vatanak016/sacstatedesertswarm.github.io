@@ -5,7 +5,7 @@ deck: true
 <div class="slides" id="slides" style="--n:{{ site.data.slides | size }}">
   <div class="stage" id="stage">
     {% for s in site.data.slides %}<section class="slide{% if s.calendar %} dated{% endif %}" id="slide-{{ forloop.index }}">
-      <img src="{{ s.image }}" alt="{{ s.alt }}" style="object-position:{{ s.focus | default: '50% 50%' }}">
+      <picture>{% if s.moving %}<source data-srcset="{{ s.moving }}" type="image/avif" media="(prefers-reduced-motion: no-preference)">{% endif %}<img src="{{ s.image }}" alt="{{ s.alt }}" style="object-position:{{ s.focus | default: '50% 50%' }}"></picture>
       <div class="card">
         {% if forloop.first %}<h1>{{ s.title }}</h1>{% else %}<h2>{{ s.title }}</h2>{% endif %}
         <p>{{ s.text }}</p>
@@ -14,7 +14,7 @@ deck: true
       {% if s.calendar %}<div class="tree">
         <h3>{{ site.data.calendar.title }}</h3>
         <ol id="tree">
-          {% for d in site.data.calendar.dates %}{% assign g = site.data.calendar.guides[d.guide] %}<li data-date="{{ d.date | date: '%Y-%m-%d' }}"><a href="{{ g.url }}" target="_blank" rel="noopener"><b>{{ d.date | date: '%b %-d' }}</b> <span><strong>{{ d.name }}</strong> <u>Open the {{ g.name }} (PDF)</u>, page {{ d.page }}</span></a></li>
+          {% for d in site.data.calendar.dates %}{% assign g = site.data.calendar.guides[d.guide] %}<li data-date="{{ d.date | date: '%Y-%m-%d' }}" style="--below:{{ forloop.rindex }}"><a href="{{ g.url }}" target="_blank" rel="noopener"><b>{{ d.date | date: '%b %-d' }}</b> <span><strong>{{ d.name }}</strong> <u>Open the {{ g.name }} (PDF)</u>, page {{ d.page }}</span></a></li>
           {% endfor %}
         </ol>
       </div>{% endif %}

@@ -8,13 +8,13 @@ description: The students behind the Desert Swarm Racing car and what they work 
 </section>
 <div class="band people">
 {% assign people = site.data.members %}{% if site.data.members_local %}{% assign people = people | concat: site.data.members_local %}{% endif %}
-{% for t in site.data.teams %}{% assign list = people | where: "team", t.id %}<section class="group{% if t.id == 'leadership' or t.id == 'general' %} wide{% endif %}" id="{{ t.id }}">
+{% for t in site.data.teams %}<section class="group{% if t.id == 'leadership' or t.id == 'advisor' or t.id == 'general' %} wide{% endif %}" id="{{ t.id }}">
   <h2>{{ t.name | escape }}</h2>
-  <div class="cards">{% for m in list %}{% if t.id == 'leadership' or m.titles contains 'Lead' %}{% include member.html %}{% endif %}{% endfor %}</div>
+  <div class="cards">{% for m in people %}{% if m.team contains t.id %}{% assign first = m.team | split: ',' | first %}{% assign lead = false %}{% if m.titles contains 'Lead' and first == t.id %}{% assign lead = true %}{% endif %}{% if t.id == 'leadership' or t.id == 'advisor' or lead %}{% include member.html %}{% endif %}{% endif %}{% endfor %}</div>
   <p class="none" hidden>Members will be added soon.</p>
-  {% if t.id != 'leadership' %}<details class="more-people"><summary>Click to see members</summary>
-    <div class="cards">{% for m in list %}{% unless m.titles contains 'Lead' %}{% include member.html %}{% endunless %}{% endfor %}</div>
-  </details>{% endif %}
+  {% unless t.id == 'leadership' or t.id == 'advisor' %}<details class="more-people"><summary>Click to see members</summary>
+    <div class="cards">{% for m in people %}{% if m.team contains t.id %}{% assign first = m.team | split: ',' | first %}{% assign lead = false %}{% if m.titles contains 'Lead' and first == t.id %}{% assign lead = true %}{% endif %}{% unless lead %}{% include member.html %}{% endunless %}{% endif %}{% endfor %}</div>
+  </details>{% endunless %}
 </section>
 {% endfor %}<section class="group wide" id="alumni">
   <h2>Alumni</h2>

@@ -4,5 +4,5 @@ title: Simulator
 description: A suspension and speed simulator in development at Desert Swarm Racing.
 ---
 <section class="head"><h1>Simulator</h1><p>Coming soon. A tool for testing suspension and speed before the car reaches the dirt.</p></section>
-<section class="band shot"><img src="assets/img/simulator/screenshot.webp" width="1600" height="1000" alt="Screenshot of the simulator: a 3D car model, test settings and a wheel travel graph">
-{% assign c = site.data.site.simulator_credits %}<p>{% if c.size > 0 %}Created by {{ c | join: ", " }}.{% else %}Created by Desert Swarm Racing members.{% endif %} This is a preview of work in progress.</p></section>
+<section class="band shot"><picture><source data-srcset="assets/img/simulator/drive.avif" type="image/avif" media="(prefers-reduced-motion: no-preference)"><img src="assets/img/simulator/drive.webp" width="1600" height="900" alt="The simulator driving a 3D model of the car over a rough trail"></picture>
+{% assign c = site.data.site.simulator_credits %}<p>{% if c.size > 0 %}Created by {{ c | join: " and " }}.{% else %}Created by Desert Swarm Racing members.{% endif %} This is a preview of work in progress.</p></section>

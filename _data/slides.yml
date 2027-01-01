@@ -1,4 +1,5 @@
 # Home page slides, in order. "image" can be a photo (jpg, png, webp).
+# "moving" is an optional looping clip (avif) that plays instead of the photo.
 # "focus" is the part of the photo to keep in view on narrow screens.
 - title: Desert Swarm Racing
   text: Sacramento State's Baja SAE team. We design, build and race an off-road car.
@@ -26,9 +27,10 @@
   text: We are building a tool to test suspension and speed before the car hits dirt. Coming soon.
   button: Take a look
   url: simulator.html
-  image: assets/img/simulator/car.webp
-  alt: Screenshot of the simulator showing a 3D model of the car frame
-  focus: 50% 50%
+  image: assets/img/simulator/drive.webp
+  moving: assets/img/simulator/drive.avif
+  alt: The simulator driving a 3D model of the car over a rough trail
+  focus: 60% 50%
 - title: Members
   text: Meet the people behind the car and see what each of them worked on.
   button: See everyone

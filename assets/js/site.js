@@ -3,14 +3,19 @@
   const $ = id => document.getElementById(id);
   root.classList.add('js');
 
-  // Phone menu and SAE dropdown
-  const menu = $('menu'), nav = $('nav'), sae = $('sae');
+  // Phone menu and the menu under each tab, one open at a time
+  const menu = $('menu'), nav = $('nav'), drops = [...document.querySelectorAll('.drop')];
   const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
   menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  document.addEventListener('click', e => { if (!sae.contains(e.target)) sae.open = false; });
+  document.addEventListener('click', e => {
+    const link = e.target.closest('.drop a');
+    drops.forEach(d => { if (link || !d.contains(e.target)) d.open = false; });
+    if (link) setMenu(false);
+  });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (sae.open) { sae.open = false; sae.querySelector('summary').focus(); }
+    const open = drops.find(d => d.open);
+    if (open) { open.open = false; open.querySelector('summary').focus(); }
     else if (nav.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
 
@@ -96,9 +101,21 @@
       scrollTo(0, Math.max(0, Math.min(last, to)) * step());
     });
 
+    // index.html#calendar goes to the slide with the calendar
+    const calendar = () => {
+      const k = slides.findIndex(s => s.el.classList.contains('dated'));
+      if (location.hash === '#calendar' && k > 0) scrollTo(0, k * step());
+    };
+    calendar();
+    addEventListener('load', calendar);
+    addEventListener('hashchange', calendar);
+
     // Wait for the first photo, but never longer than three seconds
     Promise.race([slides[0].img.decode().catch(() => {}), new Promise(r => setTimeout(r, 3000))]).then(() => stage.classList.add('ready'));
   }
+
+  // Load the moving clip after everything else so the page opens fast
+  addEventListener('load', () => document.querySelectorAll('source[data-srcset]').forEach(s => { s.srcset = s.dataset.srcset; }));
 
   // Members page: graduates move to Alumni, then teams can be filtered
   const filter = $('filter');
@@ -140,7 +157,15 @@
       });
     };
     filter.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.team); });
-    const wanted = location.hash.slice(1);
-    if (groups.some(g => g.id === wanted)) { pick(wanted); scrollTo(0, 0); }
+    // Links such as members.html#brakes open that team
+    const follow = () => {
+      const wanted = location.hash.slice(1);
+      if (wanted === 'everyone') pick('');
+      else if (groups.some(g => g.id === wanted)) pick(wanted);
+      else return;
+      scrollTo(0, 0);
+    };
+    follow();
+    addEventListener('hashchange', follow);
   }
 }

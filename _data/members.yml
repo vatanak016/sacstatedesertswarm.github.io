@@ -1,4 +1,6 @@
 # One entry per person. "team" is an id from teams.yml.
+# For two teams or two titles, use commas: "team: social, brakes" and "titles: [Lead, CAD]".
+# With two teams, the title Lead counts for the first one only.
 # Anyone with the title Lead is always shown. Other members open from the team's menu.
 # graduates is the year and month, for example 2027-05. The person moves to
 # Alumni by themselves the month after. degree, work, photo
@@ -14,49 +16,74 @@
   work:
   graduates: 2027-05
   photo:
-  linkedin:
+  linkedin: https://www.linkedin.com/in/dadeweaver/
 - name: Edgar Avalos
   team: leadership
   titles: [Vice President]
-  degree:
+  degree: Mechanical Engineering
   work:
   graduates: 2027-05
   photo:
-  linkedin:
+  linkedin: https://www.linkedin.com/in/edgar-avalos05/
 - name: Jayden Chan
   team: leadership
   titles: [Treasurer]
-  degree:
-  work:
-  graduates: 
+  degree: Mechanical Engineering
+  work: 
+  graduates: 2027-05
   photo:
-  linkedin:
-- name: Rustin Vogt
+  linkedin: https://www.linkedin.com/in/jayden-chan-455430248/
+- name: Jordan Arabadjiev
   team: leadership
-  titles: [Faculty Advisor]
-  degree:
+  titles: [President, Alumni]
+  degree: Mechanical Engineering
+  work: 
+  graduates: 2026-05
+  photo:
+  linkedin: https://www.linkedin.com/in/jordanarabadjiev/
+- name: William Mansoorian
+  team: leadership
+  titles: [Vice President, Alumni, Suspension]
+  degree: Mechanical Engineering
+  work: 
+  graduates: 2026-05
+  photo:
+  linkedin: https://www.linkedin.com/in/wmansoorian/
+
+#Advisors_____________________________________________________
+- name: Rustin Vogt
+  team: advisor
+  titles: [Faculty Advisor, Professor]
+  degree: Ph.D, Materials Science Engineering UC Davis
   work:
-  graduates:
+  photo:
+  linkedin: https://www.linkedin.com/in/rustin-vogt-830b4b10/
+- name: Mike Newton
+  team: advisor
+  titles: [Faculty Advisor, Shop Expert]
+  degree:
+  work: Our shop tech expert, with 30 years of engineering experience on Baja cars.
   photo:
   linkedin:
 
+
 #Structural___________________________________________________
-- name: Member name
+- name: Vacant
   team: structural
   titles: [Lead]
-  work: What this member has worked on and is proud of.
+  degree:
+  work:
   graduates: 
   photo:
   linkedin:
-  sample: true
-- name: Member name
+- name: Joab Murillo Carrillo
   team: structural
   titles: [CAD]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  work:
+  graduates: 2027-05
+  degree: Mechanical Engineering
   photo:
-  linkedin:
-  sample: true
+  linkedin: https://www.linkedin.com/in/joabmurillo/
 - name: Member name
   team: structural
   titles: [Frame]
@@ -67,14 +94,14 @@
   sample: true
 
 #Suspension___________________________________________________
-- name: Member name
-  team: suspension
+- name: Ethan Rehmann
+  team: suspension, structural
   titles: [Lead]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  degree: Mechanical Engineering
+  work:
+  graduates: 2027-05
   photo:
-  linkedin:
-  sample: true
+  linkedin: https://www.linkedin.com/in/ethan-rehmann-64a924389/
 - name: Member name
   team: suspension
   titles: [Shocks]
@@ -101,14 +128,14 @@
   sample: true
 
 #Brakes_______________________________________________________
-- name: Member name
+- name: Max Bumgarner
   team: brakes
   titles: [Lead]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  work: Modeled our brakes through CAD and simulated them.
+  graduates: 2027-05
+  degree: Mechanical Engineering
   photo:
-  linkedin:
-  sample: true
+  linkedin: https://www.linkedin.com/in/max-b-724568330/
 - name: Member name
   team: brakes
   titles: [Calipers]
@@ -127,22 +154,20 @@
   sample: true
 
 #Powertrain___________________________________________________
-- name: Member name
+- name: Marina
   team: powertrain
   titles: [Lead]
-  work: What this member has worked on and is proud of.
+  work: co-lead
   graduates: 
   photo:
   linkedin:
-  sample: true
-- name: Member name
+- name: Hash
   team: powertrain
-  titles: [Engine]
-  work: What this member has worked on and is proud of.
+  titles: [Engine, Lead]
+  work: co-lead
   graduates: 
   photo:
   linkedin:
-  sample: true
 - name: Member name
   team: powertrain
   titles: [Gearbox]
@@ -153,14 +178,14 @@
   sample: true
 
 #Ergonomics___________________________________________________
-- name: Member name
+- name: Brian Sannebeck
   team: ergonomics
   titles: [Lead]
-  work: What this member has worked on and is proud of.
+  work:
   graduates: 
+  degree: Mechanical Engineering
   photo:
   linkedin:
-  sample: true
 - name: Member name
   team: ergonomics
   titles: [Seat]
@@ -179,14 +204,14 @@
   sample: true
 
 #Bodywork_____________________________________________________
-- name: Member name
+- name: Brian Sannebeck
   team: bodywork
   titles: [Lead]
-  work: What this member has worked on and is proud of.
+  work: 
   graduates: 
+  degree: Mechanical Engineering
   photo:
-  linkedin:
-  sample: true
+  linkedin: https://www.linkedin.com/in/brian-k-sannebeck-jr-4787ba438/
 - name: Member name
   team: bodywork
   titles: [Body panels]
@@ -205,74 +230,81 @@
   sample: true
 
 #Electrical___________________________________________________
-- name: Member name
+- name: Ean Sweeny
   team: electrical
-  titles: [Lead]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  titles: [Lead, Power Distribution]
+  work:
+  graduates: 2027-05
+  degree: Electrical Engineering
+  photo:
+  linkedin: https://www.linkedin.com/in/ean-sweeny-355965389/
+- name: Timothy Talampas
+  team: electrical
+  titles: [Wiring harness, Alumni, Lead]
+  work:
+  graduates: 2026-05
+  degree: Computer Science
+  photo:
+  linkedin: https://www.linkedin.com/in/trtalampas/
+- name: Sereyvatanak Seng
+  team: electrical
+  titles: [Dashboard, Event Coordinator, Website]
+  work: The dashboard fits well on to the existing setup, through CAD. Made this website.
+  graduates: 2027-05
+  degree: Computer Engineering
   photo:
   linkedin:
-  sample: true
-- name: Member name
+- name: Juan Garcia
   team: electrical
-  titles: [Wiring harness]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  titles: [Fusebox]
+  work: Worked on the fusebox.
+  graduates: 2027-05
+  degree: Electrical Engineering
   photo:
   linkedin:
-  sample: true
-- name: Member name
-  team: electrical
-  titles: [Lighting]
-  work: What this member has worked on and is proud of.
-  graduates: 
-  photo:
-  linkedin:
-  sample: true
 
 #Control Systems______________________________________________
-- name: Member name
+- name: Stephen Hanagan
   team: controls
   titles: [Lead]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  work:
+  graduates: 2027-05
+  degree: Electrical Engineering
   photo:
-  linkedin:
-  sample: true
-- name: Member name
+  linkedin: https://www.linkedin.com/in/stephen-hanagan/
+- name: Joey Dwyer
   team: controls
   titles: [Sensors]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  work:
+  graduates: 2026-12
+  degree: Mechanical Engineering
   photo:
-  linkedin:
-  sample: true
-- name: Member name
+  linkedin: https://www.linkedin.com/in/joseph-dwyer-10a4131ba/
+- name: Jason Weiss Zeledon
   team: controls
   titles: [Telemetry]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  work:
+  graduates: 2027-05
+  degree: Electrical Engineering
   photo:
-  linkedin:
-  sample: true
+  linkedin: https://www.linkedin.com/in/jason-weiss-zeledon-889527279/
 
 #Social Media_________________________________________________
-- name: Member name
+- name: Jessy Cadena Cervantes
   team: social
   titles: [Lead]
-  work: What this member has worked on and is proud of.
-  graduates: 
+  work:
+  graduates: 2027-05
+  degree: Mechanical Engineering
   photo:
-  linkedin:
-  sample: true
-- name: Member name
-  team: social
+  linkedin: https://www.linkedin.com/in/jessy-cadena-cervantes-064039224/
+- name: Rin
+  team: social, brakes
   titles: [Content]
-  work: What this member has worked on and is proud of.
+  work:
   graduates: 
   photo:
   linkedin:
-  sample: true
 - name: Member name
   team: social
   titles: [Competition coverage]

@@ -13,7 +13,7 @@ description: Support the Desert Swarm Racing Baja SAE team.
   <p>Our members pay for much of the season themselves, with help from small donors. Every partner means more of that effort can go into the car.</p>
   <p>Give $100 or more, or the same value in parts, materials or services, and we will put your logo on this page with a link to your website.</p>
 </section>
-<section class="band">
+<section class="band" id="support">
   <h2>Where your support goes</h2>
   <ol class="flow">
     <li><b>You support us</b>Funding, materials, machining, tools or advice.</li>
@@ -31,10 +31,12 @@ description: Support the Desert Swarm Racing Baja SAE team.
     <div><dt>Business</dt><dd>Pitch a vehicle to a customer, with a plan to build and support it.</dd></div>
     <div><dt>Driving</dt><dd>Pass inspection, then prove the car on rough ground.</dd></div>
   </dl>
-  <h3 class="sub">Where we race in 2027</h3>
-  <ol class="dates">{% assign events = site.data.season | where: "going", true %}{% for e in events %}<li><b>{{ e.dates }}</b><span>Baja SAE {{ e.name }}</span>{{ e.place }}</li>{% endfor %}</ol>
+  {% assign events = site.data.season | where: "going", true %}{% for e in events %}<div class="race"{% if forloop.first %} id="race"{% endif %}>
+    <div><h3>Where we race in 2027</h3><p><b>{{ e.dates }}</b><strong>Baja SAE {{ e.name }}</strong><br>{{ e.place }}</p></div>
+    <iframe src="https://www.google.com/maps?q={{ e.map | default: e.place | url_encode }}&amp;z={{ e.zoom | default: 10 }}&amp;output=embed" title="Map of {{ e.place }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>{% endfor %}
 </section>
-<section class="band">
+<section class="band" id="challenge">
   <div class="split"><h2>Our 2027 business challenge</h2><div class="prose"><p>For the business event, each team acts as a company answering a customer. This year the customer is an off-road camp that needs small vehicles for riders aged 7 to 12, plus five years of support.</p><p>Our idea is one adjustable buggy that fits every rider, with the instructor in control. We are studying it on the computer, not building it.</p></div></div>
   <div class="concept">
     <div class="pic"><img src="assets/img/sponsors/concept.svg" alt="Drawing of an off-road buggy with four numbered safety features">
@@ -55,4 +57,4 @@ description: Support the Desert Swarm Racing Baja SAE team.
   </ol>
   <p class="after">This is a student competition exercise and the idea may still change. The customer and contract are fictional, and the drawing is an illustration.</p>
 </section>
-<section class="band yellow split"><h2>Ways to help</h2><div class="prose"><p>You can give money, materials, machine time, tools or advice. To donate, email our Treasurer or President and they will help you with the next steps.</p>{% if site.data.site.email %}<a class="btn" href="mailto:{{ site.data.site.email }}?subject=Donation%20for%20the%20Treasurer%20or%20President">Email us about donating</a><p>{{ site.data.site.email }}</p>{% endif %}</div></section>
+<section class="band yellow split" id="help"><h2>Ways to help</h2><div class="prose"><p>You can give money, materials, machine time, tools or advice. To donate, email our Treasurer or President and they will help you with the next steps.</p>{% if site.data.site.email %}<a class="btn" href="mailto:{{ site.data.site.email }}?subject=Donation%20for%20the%20Treasurer%20or%20President">Email us about donating</a><p>{{ site.data.site.email }}</p>{% endif %}</div></section>

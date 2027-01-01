@@ -3,8 +3,13 @@
   <a class="brand" href="index.html">{% include logo.html %}</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
-    {% for n in site.data.nav %}<a href="{{ n.url }}"{% if page.name == n.url %} aria-current="page"{% endif %}>{{ n.name }}</a>
-    {% endfor %}<details class="drop" id="sae">
+    {% for n in site.data.nav %}<details class="drop" name="tabs">
+      <summary{% if page.name == n.url %} aria-current="page"{% endif %}>{{ n.name }} <svg width="12" height="8" aria-hidden="true"><path d="M1 1 6 6 11 1" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></summary>
+      <div{% if n.teams %} class="two"{% endif %}>{% for l in n.links %}<a href="{{ l.url }}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}><b>{{ l.name }}</b>{% if l.note %}<small>{{ l.note }}</small>{% endif %}</a>{% endfor %}
+        {% if n.teams %}{% for t in site.data.teams %}{% if n.teams == 'all' or t.image %}<a href="{{ n.url }}#{{ t.id }}"><b>{{ t.name }}</b></a>{% endif %}{% endfor %}{% endif %}
+        {% for l in n.after %}<a href="{{ l.url }}"{% if l.url contains '://' %} target="_blank" rel="noopener"{% endif %}><b>{{ l.name }}</b>{% if l.note %}<small>{{ l.note }}</small>{% endif %}</a>{% endfor %}</div>
+    </details>
+    {% endfor %}<details class="drop" name="tabs">
       <summary>SAE <svg width="12" height="8" aria-hidden="true"><path d="M1 1 6 6 11 1" fill="none" stroke="currentColor" stroke-width="2.500"/></svg></summary>
       <div>{% for l in site.data.sae %}<a href="{{ l.url }}" target="_blank" rel="noopener"><b>{{ l.name }}</b><small>{{ l.note }}</small></a>{% endfor %}</div>
     </details>

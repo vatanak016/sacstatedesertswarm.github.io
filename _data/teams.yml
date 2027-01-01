@@ -4,6 +4,10 @@
   name: Leadership
   about: The President, Vice President and Treasurer set the plan, keep the teams together and look after the budget.
   subteams: [President, Vice President, Treasurer, Event Coordinator]
+- id: advisor
+  name: Advisors
+  about: Faculty and staff who guide the team and help in the shop.
+  subteams: []
 - id: structural
   name: Structural
   about: Designs and analyzes the frame that holds the car together and protects the driver.

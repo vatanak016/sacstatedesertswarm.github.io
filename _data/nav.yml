@@ -1,5 +1,36 @@
-- { name: Objective, url: objective.html }
-- { name: Members, url: members.html }
-- { name: Engineering, url: engineering.html }
-- { name: News, url: news.html }
-- { name: Sponsors, url: sponsors.html }
+# Tabs at the top, left to right. Each one opens a menu of links.
+# "teams: all" lists every team from teams.yml, "teams: engineering" lists the ones with a picture.
+- name: Objective
+  url: objective.html
+  links:
+    - { name: Our objective, note: What we set out to do, url: objective.html }
+    - { name: How a car comes together, note: From design to race day, url: "objective.html#process" }
+    - { name: Road to Arizona 2027, note: Our competition calendar, url: "index.html#calendar" }
+    - { name: Join us, note: Open to any Sac State student, url: "objective.html#join" }
+- name: Members
+  url: members.html
+  teams: all
+  links:
+    - { name: Everyone, url: "members.html#everyone" }
+  after:
+    - { name: Alumni, url: "members.html#alumni" }
+- name: Engineering
+  url: engineering.html
+  teams: engineering
+  links:
+    - { name: All teams, url: engineering.html }
+  after:
+    - { name: Simulator, url: simulator.html }
+- name: News
+  url: news.html
+  links:
+    - { name: News highlights, note: Updates from our team, url: news.html }
+    - { name: Baja SAE news, note: Rule updates and notices, url: "https://www.bajasae.net/cdsweb/app/news.aspx" }
+- name: Sponsors
+  url: sponsors.html
+  links:
+    - { name: Our sponsors, note: The people who back us, url: sponsors.html }
+    - { name: Where your support goes, note: How the money is used, url: "sponsors.html#support" }
+    - { name: Where we race, note: Dates and map, url: "sponsors.html#race" }
+    - { name: 2027 business challenge, note: The idea we are pitching, url: "sponsors.html#challenge" }
+    - { name: Ways to help, note: How to donate, url: "sponsors.html#help" }
